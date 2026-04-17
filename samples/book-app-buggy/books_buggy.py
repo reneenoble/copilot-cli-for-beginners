@@ -75,6 +75,5 @@ class BookCollection:
         return False
 
     def find_by_author(self, author: str) -> List[Book]:
-        """Find all books by a given author."""
-        # BUG 6: Exact match instead of partial - "Tolkien" won't find "J.R.R. Tolkien"
-        return [b for b in self.books if b.author == author]
+        """Find all books by a given author (partial, case-insensitive match)."""
+        return [b for b in self.books if author.lower() in b.author.lower()]
